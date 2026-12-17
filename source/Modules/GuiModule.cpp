@@ -5,9 +5,14 @@
 
 #ifdef _WINDOWS
 
+#include <commctrl.h>
+#include <wchar.h>
+
+#pragma comment(lib, "comctl32.lib")
+
 // ==========================================================================
 // وحدة الواجهة الرسومية للغة كاف
-// تعتمد على واجهة ويندوز (Win32) لإنشاء النوافذ والأزرار وحقول الإدخال.
+// تعتمد على واجهة ويندوز (Win32) لإنشاء النوافذ والعناصر التفاعلية.
 // ==========================================================================
 
 #define GUI_MAX_CONTROLS 512
@@ -15,14 +20,30 @@
 
 
 enum {
-	GUI_EVENT_BUTTON = 1,
-	GUI_EVENT_CLOSE = 2,
+	GUI_EVENT_CLICK = 1,
+	GUI_EVENT_CHANGE = 2,
+	GUI_EVENT_TIMER = 3,
+	GUI_EVENT_CLOSE = 4,
+};
+
+
+enum {
+	GUI_KIND_BUTTON = 1,
+	GUI_KIND_ENTRY,
+	GUI_KIND_LABEL,
+	GUI_KIND_CHECK,
+	GUI_KIND_RADIO,
+	GUI_KIND_COMBO,
+	GUI_KIND_LIST,
+	GUI_KIND_MULTI,
+	GUI_KIND_PROGRESS,
 };
 
 
 class GuiControl {
 public:
 	int id{};
+	int kind{};
 	HWND handle{};
 };
 
@@ -111,10 +132,33 @@ static LRESULT CALLBACK _guiWindowProc(HWND _hwnd, UINT _message,
 	case WM_COMMAND: {
 		int id = LOWORD(_wParam);
 		int code = HIWORD(_wParam);
+		int kind = 0;
+		for (int i = 0; i < _guiControlCount_; i++) {
+			if (_guiControls_[i].id == id) {
+				kind = _guiControls_[i].kind;
+				break;
+			}
+		}
 		if (code == BN_CLICKED) {
-			_guiPushEvent(GUI_EVENT_BUTTON, id);
+			if (kind == GUI_KIND_CHECK or kind == GUI_KIND_RADIO) {
+				_guiPushEvent(GUI_EVENT_CHANGE, id);
+			}
+			else {
+				_guiPushEvent(GUI_EVENT_CLICK, id);
+			}
+		}
+		else if (code == CBN_SELCHANGE or code == LBN_SELCHANGE) {
+			_guiPushEvent(GUI_EVENT_CHANGE, id);
 		}
 		return 0;
+	}
+	case WM_TIMER:
+		_guiPushEvent(GUI_EVENT_TIMER, (int)_wParam);
+		return 0;
+	case WM_CTLCOLORSTATIC: {
+		HDC hdc = (HDC)_wParam;
+		SetBkMode(hdc, TRANSPARENT);
+		return (LRESULT)GetSysColorBrush(COLOR_BTNFACE);
 	}
 	case WM_CLOSE:
 		_guiPushEvent(GUI_EVENT_CLOSE, 0);
@@ -141,8 +185,19 @@ static HWND _guiFindControl(int _id) {
 }
 
 
+static int _guiFindControlKind(int _id) {
+	for (int i = 0; i < _guiControlCount_; i++) {
+		if (_guiControls_[i].id == _id) {
+			return _guiControls_[i].kind;
+		}
+	}
+	return 0;
+}
+
+
 static KafObject* _guiAddControl(const wchar_t* _className, const char* _text,
-	DWORD _style, int _x, int _y, int _width, int _height) {
+	DWORD _style, int _x, int _y, int _width, int _height, int _kind,
+	HWND* _outHandle = nullptr) {
 	if (_guiWindow_ == nullptr) {
 		kafErr_setString(_kafExcRuntimeError_,
 			"يجب إنشاء النافذة أولًا باستخدام انشئ_نافذة()");
@@ -165,9 +220,63 @@ static KafObject* _guiAddControl(const wchar_t* _className, const char* _text,
 		SendMessageW(control, WM_SETFONT, (WPARAM)_guiFont_, TRUE);
 	}
 	_guiControls_[_guiControlCount_].id = id;
+	_guiControls_[_guiControlCount_].kind = _kind;
 	_guiControls_[_guiControlCount_].handle = control;
 	_guiControlCount_++;
+	if (_outHandle != nullptr) {
+		*_outHandle = control;
+	}
 	return kafLong_fromLong(id);
+}
+
+
+static HWND _guiGetControl(int _id) {
+	HWND control = _guiFindControl(_id);
+	if (control == nullptr) {
+		kafErr_setString(_kafExcValueError_, "معرف العنصر غير صالح");
+	}
+	return control;
+}
+
+
+static HWND _guiGetCheckControl(int _id) {
+	HWND control = _guiGetControl(_id);
+	if (control == nullptr) {
+		return nullptr;
+	}
+	int kind = _guiFindControlKind(_id);
+	if (kind != GUI_KIND_CHECK and kind != GUI_KIND_RADIO) {
+		kafErr_setString(_kafExcValueError_, "العنصر ليس خانة اختيار");
+		return nullptr;
+	}
+	return control;
+}
+
+
+static HWND _guiGetListControl(int _id) {
+	HWND control = _guiGetControl(_id);
+	if (control == nullptr) {
+		return nullptr;
+	}
+	int kind = _guiFindControlKind(_id);
+	if (kind != GUI_KIND_COMBO and kind != GUI_KIND_LIST) {
+		kafErr_setString(_kafExcValueError_, "العنصر ليس قائمة");
+		return nullptr;
+	}
+	return control;
+}
+
+
+static HWND _guiGetProgressControl(int _id) {
+	HWND control = _guiGetControl(_id);
+	if (control == nullptr) {
+		return nullptr;
+	}
+	if (_guiFindControlKind(_id) != GUI_KIND_PROGRESS) {
+		kafErr_setString(_kafExcValueError_, "العنصر ليس شريط تقدم");
+		return nullptr;
+	}
+	return control;
 }
 
 
@@ -186,6 +295,11 @@ static KafObject* gui_createWindow(KafObject* _self, KafObject* _args) {
 	}
 
 	_guiInstance_ = GetModuleHandleW(nullptr);
+
+	INITCOMMONCONTROLSEX icc{};
+	icc.dwSize = sizeof(icc);
+	icc.dwICC = ICC_PROGRESS_CLASS;
+	InitCommonControlsEx(&icc);
 
 	if (!_guiClassRegistered_) {
 		WNDCLASSW windowClass{};
@@ -245,7 +359,7 @@ static KafObject* gui_button(KafObject* _self, KafObject* _args) {
 		return nullptr;
 	}
 	return _guiAddControl(L"BUTTON", text, WS_TABSTOP | BS_PUSHBUTTON,
-		x, y, width, height);
+		x, y, width, height, GUI_KIND_BUTTON);
 }
 
 
@@ -258,7 +372,21 @@ static KafObject* gui_entry(KafObject* _self, KafObject* _args) {
 	}
 	return _guiAddControl(L"EDIT", text,
 		WS_BORDER | WS_TABSTOP | ES_LEFT | ES_AUTOHSCROLL,
-		x, y, width, height);
+		x, y, width, height, GUI_KIND_ENTRY);
+}
+
+
+static KafObject* gui_multiEntry(KafObject* _self, KafObject* _args) {
+	const char* text = nullptr;
+	KafIntT x{}, y{}, width{}, height{};
+
+	if (!kafArg_parseTuple(_args, "siiii:منطقة_نص", &text, &x, &y, &width, &height)) {
+		return nullptr;
+	}
+	return _guiAddControl(L"EDIT", text,
+		WS_BORDER | WS_TABSTOP | WS_VSCROLL | ES_LEFT | ES_MULTILINE |
+		ES_AUTOVSCROLL | ES_WANTRETURN,
+		x, y, width, height, GUI_KIND_MULTI);
 }
 
 
@@ -269,7 +397,73 @@ static KafObject* gui_label(KafObject* _self, KafObject* _args) {
 	if (!kafArg_parseTuple(_args, "siiii:تسمية", &text, &x, &y, &width, &height)) {
 		return nullptr;
 	}
-	return _guiAddControl(L"STATIC", text, SS_LEFT, x, y, width, height);
+	return _guiAddControl(L"STATIC", text, SS_LEFT,
+		x, y, width, height, GUI_KIND_LABEL);
+}
+
+
+static KafObject* gui_check(KafObject* _self, KafObject* _args) {
+	const char* text = nullptr;
+	KafIntT x{}, y{}, width{}, height{};
+
+	if (!kafArg_parseTuple(_args, "siiii:خانة_اختيار", &text, &x, &y, &width, &height)) {
+		return nullptr;
+	}
+	return _guiAddControl(L"BUTTON", text, WS_TABSTOP | BS_AUTOCHECKBOX,
+		x, y, width, height, GUI_KIND_CHECK);
+}
+
+
+static KafObject* gui_radio(KafObject* _self, KafObject* _args) {
+	const char* text = nullptr;
+	KafIntT x{}, y{}, width{}, height{};
+
+	if (!kafArg_parseTuple(_args, "siiii:زر_اختيار", &text, &x, &y, &width, &height)) {
+		return nullptr;
+	}
+	return _guiAddControl(L"BUTTON", text, WS_TABSTOP | BS_AUTORADIOBUTTON,
+		x, y, width, height, GUI_KIND_RADIO);
+}
+
+
+static KafObject* gui_combo(KafObject* _self, KafObject* _args) {
+	KafIntT x{}, y{}, width{}, height{};
+
+	if (!kafArg_parseTuple(_args, "iiii:قائمة_منسدلة", &x, &y, &width, &height)) {
+		return nullptr;
+	}
+	return _guiAddControl(L"COMBOBOX", "",
+		WS_TABSTOP | WS_VSCROLL | CBS_DROPDOWNLIST,
+		x, y, width, height, GUI_KIND_COMBO);
+}
+
+
+static KafObject* gui_list(KafObject* _self, KafObject* _args) {
+	KafIntT x{}, y{}, width{}, height{};
+
+	if (!kafArg_parseTuple(_args, "iiii:قائمة", &x, &y, &width, &height)) {
+		return nullptr;
+	}
+	return _guiAddControl(L"LISTBOX", "",
+		WS_BORDER | WS_TABSTOP | WS_VSCROLL | LBS_NOTIFY,
+		x, y, width, height, GUI_KIND_LIST);
+}
+
+
+static KafObject* gui_progress(KafObject* _self, KafObject* _args) {
+	KafIntT x{}, y{}, width{}, height{};
+	HWND control = nullptr;
+
+	if (!kafArg_parseTuple(_args, "iiii:شريط_تقدم", &x, &y, &width, &height)) {
+		return nullptr;
+	}
+	KafObject* result = _guiAddControl(PROGRESS_CLASSW, "",
+		PBS_SMOOTH, x, y, width, height, GUI_KIND_PROGRESS, &control);
+	if (result != nullptr and control != nullptr) {
+		SendMessageW(control, PBM_SETRANGE32, 0, 100);
+		SendMessageW(control, PBM_SETPOS, 0, 0);
+	}
+	return result;
 }
 
 
@@ -280,9 +474,8 @@ static KafObject* gui_setText(KafObject* _self, KafObject* _args) {
 	if (!kafArg_parseTuple(_args, "is:ضع_نص", &id, &text)) {
 		return nullptr;
 	}
-	HWND control = _guiFindControl(id);
+	HWND control = _guiGetControl(id);
 	if (control == nullptr) {
-		kafErr_setString(_kafExcValueError_, "معرف العنصر غير صالح");
 		return nullptr;
 	}
 	SetWindowTextW(control, _guiToWide(text));
@@ -296,9 +489,8 @@ static KafObject* gui_getText(KafObject* _self, KafObject* _args) {
 	if (!kafArg_parseTuple(_args, "i:اقرا_نص", &id)) {
 		return nullptr;
 	}
-	HWND control = _guiFindControl(id);
+	HWND control = _guiGetControl(id);
 	if (control == nullptr) {
-		kafErr_setString(_kafExcValueError_, "معرف العنصر غير صالح");
 		return nullptr;
 	}
 	wchar_t buffer[4096];
@@ -314,12 +506,27 @@ static KafObject* gui_focus(KafObject* _self, KafObject* _args) {
 	if (!kafArg_parseTuple(_args, "i:اجعل_التركيز", &id)) {
 		return nullptr;
 	}
-	HWND control = _guiFindControl(id);
+	HWND control = _guiGetControl(id);
 	if (control == nullptr) {
-		kafErr_setString(_kafExcValueError_, "معرف العنصر غير صالح");
 		return nullptr;
 	}
 	SetFocus(control);
+	return KAF_NONE;
+}
+
+
+static KafObject* gui_setTitle(KafObject* _self, KafObject* _args) {
+	const char* title = nullptr;
+
+	if (!kafArg_parseTuple(_args, "s:ضع_عنوان", &title)) {
+		return nullptr;
+	}
+	if (_guiWindow_ == nullptr) {
+		kafErr_setString(_kafExcRuntimeError_,
+			"يجب إنشاء النافذة أولًا باستخدام انشئ_نافذة()");
+		return nullptr;
+	}
+	SetWindowTextW(_guiWindow_, _guiToWide(title));
 	return KAF_NONE;
 }
 
@@ -333,6 +540,209 @@ static KafObject* gui_closeWindow(KafObject* _self, KafObject* _args) {
 		_guiWindow_ = nullptr;
 	}
 	_guiClosed_ = true;
+	return KAF_NONE;
+}
+
+
+static KafObject* gui_getCheck(KafObject* _self, KafObject* _args) {
+	KafIntT id{};
+
+	if (!kafArg_parseTuple(_args, "i:حالة_اختيار", &id)) {
+		return nullptr;
+	}
+	HWND control = _guiGetCheckControl(id);
+	if (control == nullptr) {
+		return nullptr;
+	}
+	LRESULT state = SendMessageW(control, BM_GETCHECK, 0, 0);
+	return kafLong_fromLong(state == BST_CHECKED ? 1 : 0);
+}
+
+
+static KafObject* gui_setCheck(KafObject* _self, KafObject* _args) {
+	KafIntT id{};
+	KafIntT value{};
+
+	if (!kafArg_parseTuple(_args, "ii:ضع_حالة", &id, &value)) {
+		return nullptr;
+	}
+	HWND control = _guiGetCheckControl(id);
+	if (control == nullptr) {
+		return nullptr;
+	}
+	SendMessageW(control, BM_SETCHECK, value != 0 ? BST_CHECKED : BST_UNCHECKED, 0);
+	return KAF_NONE;
+}
+
+
+static KafObject* gui_addItem(KafObject* _self, KafObject* _args) {
+	KafIntT id{};
+	const char* text = nullptr;
+
+	if (!kafArg_parseTuple(_args, "is:اضف_عنصر", &id, &text)) {
+		return nullptr;
+	}
+	HWND control = _guiGetListControl(id);
+	if (control == nullptr) {
+		return nullptr;
+	}
+	int kind = _guiFindControlKind(id);
+	LRESULT index = (kind == GUI_KIND_COMBO)
+		? SendMessageW(control, CB_ADDSTRING, 0, (LPARAM)_guiToWide(text))
+		: SendMessageW(control, LB_ADDSTRING, 0, (LPARAM)_guiToWide(text));
+	if (index < 0) {
+		kafErr_setString(_kafExcRuntimeError_, "تعذر إضافة العنصر إلى القائمة");
+		return nullptr;
+	}
+	return kafLong_fromLong((long)index);
+}
+
+
+static KafObject* gui_clearItems(KafObject* _self, KafObject* _args) {
+	KafIntT id{};
+
+	if (!kafArg_parseTuple(_args, "i:امسح_عناصر", &id)) {
+		return nullptr;
+	}
+	HWND control = _guiGetListControl(id);
+	if (control == nullptr) {
+		return nullptr;
+	}
+	if (_guiFindControlKind(id) == GUI_KIND_COMBO) {
+		SendMessageW(control, CB_RESETCONTENT, 0, 0);
+	}
+	else {
+		SendMessageW(control, LB_RESETCONTENT, 0, 0);
+	}
+	return KAF_NONE;
+}
+
+
+static KafObject* gui_getSelection(KafObject* _self, KafObject* _args) {
+	KafIntT id{};
+
+	if (!kafArg_parseTuple(_args, "i:احضر_اختيار", &id)) {
+		return nullptr;
+	}
+	HWND control = _guiGetListControl(id);
+	if (control == nullptr) {
+		return nullptr;
+	}
+	LRESULT index = (_guiFindControlKind(id) == GUI_KIND_COMBO)
+		? SendMessageW(control, CB_GETCURSEL, 0, 0)
+		: SendMessageW(control, LB_GETCURSEL, 0, 0);
+	return kafLong_fromLong((long)index);
+}
+
+
+static KafObject* gui_setSelection(KafObject* _self, KafObject* _args) {
+	KafIntT id{};
+	KafIntT index{};
+
+	if (!kafArg_parseTuple(_args, "ii:ضع_اختيار", &id, &index)) {
+		return nullptr;
+	}
+	HWND control = _guiGetListControl(id);
+	if (control == nullptr) {
+		return nullptr;
+	}
+	if (_guiFindControlKind(id) == GUI_KIND_COMBO) {
+		SendMessageW(control, CB_SETCURSEL, (WPARAM)index, 0);
+	}
+	else {
+		SendMessageW(control, LB_SETCURSEL, (WPARAM)index, 0);
+	}
+	return KAF_NONE;
+}
+
+
+static KafObject* gui_getItem(KafObject* _self, KafObject* _args) {
+	KafIntT id{};
+	KafIntT index{};
+
+	if (!kafArg_parseTuple(_args, "ii:اقرا_عنصر", &id, &index)) {
+		return nullptr;
+	}
+	HWND control = _guiGetListControl(id);
+	if (control == nullptr) {
+		return nullptr;
+	}
+	wchar_t buffer[4096];
+	buffer[0] = L'\0';
+	LRESULT length = (_guiFindControlKind(id) == GUI_KIND_COMBO)
+		? SendMessageW(control, CB_GETLBTEXT, (WPARAM)index, (LPARAM)buffer)
+		: SendMessageW(control, LB_GETTEXT, (WPARAM)index, (LPARAM)buffer);
+	if (length < 0) {
+		kafErr_setString(_kafExcValueError_, "فهرس العنصر غير صالح");
+		return nullptr;
+	}
+	return kafUStr_fromString(_guiToUtf8(buffer));
+}
+
+
+static KafObject* gui_setProgress(KafObject* _self, KafObject* _args) {
+	KafIntT id{};
+	KafIntT value{};
+
+	if (!kafArg_parseTuple(_args, "ii:ضع_قيمة_تقدم", &id, &value)) {
+		return nullptr;
+	}
+	HWND control = _guiGetProgressControl(id);
+	if (control == nullptr) {
+		return nullptr;
+	}
+	SendMessageW(control, PBM_SETPOS, (WPARAM)value, 0);
+	return KAF_NONE;
+}
+
+
+static KafObject* gui_message(KafObject* _self, KafObject* _args) {
+	const char* title = nullptr;
+	const char* text = nullptr;
+
+	if (!kafArg_parseTuple(_args, "ss:رسالة", &title, &text)) {
+		return nullptr;
+	}
+	wchar_t titleBuffer[4096];
+	wcscpy_s(titleBuffer, _guiToWide(title));
+	MessageBoxW(nullptr, _guiToWide(text), titleBuffer,
+		MB_OK | MB_ICONINFORMATION);
+	return KAF_NONE;
+}
+
+
+static KafObject* gui_setTimer(KafObject* _self, KafObject* _args) {
+	KafIntT id{};
+	KafIntT milliseconds{};
+
+	if (!kafArg_parseTuple(_args, "ii:مؤقت", &id, &milliseconds)) {
+		return nullptr;
+	}
+	if (_guiGetControl(id) == nullptr) {
+		return nullptr;
+	}
+	if (milliseconds <= 0) {
+		kafErr_setString(_kafExcValueError_, "المدة يجب أن تكون أكبر من صفر");
+		return nullptr;
+	}
+	UINT_PTR timer = SetTimer(_guiWindow_, (UINT_PTR)id, (UINT)milliseconds, nullptr);
+	if (timer == 0) {
+		kafErr_setString(_kafExcRuntimeError_, "تعذر إنشاء المؤقت");
+		return nullptr;
+	}
+	return kafLong_fromLong((long)timer);
+}
+
+
+static KafObject* gui_killTimer(KafObject* _self, KafObject* _args) {
+	KafIntT id{};
+
+	if (!kafArg_parseTuple(_args, "i:الغ_مؤقت", &id)) {
+		return nullptr;
+	}
+	if (_guiWindow_ != nullptr) {
+		KillTimer(_guiWindow_, (UINT_PTR)id);
+	}
 	return KAF_NONE;
 }
 
@@ -374,7 +784,17 @@ static KafObject* gui_nextEvent(KafObject* _self, KafObject* _args) {
 		event.id = 0;
 	}
 
-	const char* name = (event.type == GUI_EVENT_BUTTON) ? "زر" : "اغلاق";
+	const char* name = "اغلاق";
+	if (event.type == GUI_EVENT_CLICK) {
+		name = "زر";
+	}
+	else if (event.type == GUI_EVENT_CHANGE) {
+		name = "اختيار";
+	}
+	else if (event.type == GUI_EVENT_TIMER) {
+		name = "مؤقت";
+	}
+
 	KafObject* nameObject = kafUStr_fromString(name);
 	if (nameObject == nullptr) {
 		return nullptr;
@@ -417,11 +837,29 @@ static KafMethodDef _guiMethods_[] = {
 	GUI_METHOD("انشئ_نافذة", gui_createWindow),
 	GUI_METHOD("زر", gui_button),
 	GUI_METHOD("حقل", gui_entry),
+	GUI_METHOD("منطقة_نص", gui_multiEntry),
 	GUI_METHOD("تسمية", gui_label),
+	GUI_METHOD("خانة_اختيار", gui_check),
+	GUI_METHOD("زر_اختيار", gui_radio),
+	GUI_METHOD("قائمة_منسدلة", gui_combo),
+	GUI_METHOD("قائمة", gui_list),
+	GUI_METHOD("شريط_تقدم", gui_progress),
 	GUI_METHOD("ضع_نص", gui_setText),
 	GUI_METHOD("اقرا_نص", gui_getText),
 	GUI_METHOD("اجعل_التركيز", gui_focus),
+	GUI_METHOD("ضع_عنوان", gui_setTitle),
 	GUI_METHOD("اغلق_النافذة", gui_closeWindow),
+	GUI_METHOD("حالة_اختيار", gui_getCheck),
+	GUI_METHOD("ضع_حالة", gui_setCheck),
+	GUI_METHOD("اضف_عنصر", gui_addItem),
+	GUI_METHOD("امسح_عناصر", gui_clearItems),
+	GUI_METHOD("احضر_اختيار", gui_getSelection),
+	GUI_METHOD("ضع_اختيار", gui_setSelection),
+	GUI_METHOD("اقرا_عنصر", gui_getItem),
+	GUI_METHOD("ضع_قيمة_تقدم", gui_setProgress),
+	GUI_METHOD("رسالة", gui_message),
+	GUI_METHOD("مؤقت", gui_setTimer),
+	GUI_METHOD("الغ_مؤقت", gui_killTimer),
 	GUI_METHOD("التقط_حدث", gui_nextEvent),
 	{nullptr, nullptr} /* sentinel */
 };
