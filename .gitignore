@@ -1,0 +1,17 @@
+.vs
+x64
+Win32
+DerivedData
+*.out
+*.bak
+*.dwg
+*.psd
+*.json
+*.eddx
+*.xopp
+*.DS_Store
+/linuxBuild/build
+/examples/kaflang-5_4_0-winx64
+/.opencode
+AGENTS.md
+gmod_mcp.log

@@ -1,0 +1,1206 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="..\source\KafCore\Objects\KafEvalGIL.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafLifeCycle.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafMemory.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafMimalloc.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafState.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafThread.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafTime.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\BiaseRefCount.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Config.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\CriticalSection.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\DictObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\FileUtils.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\GCFreeThreading.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\GetOption.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\GetVersion.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Import.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\InitConfig.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\ListObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Lock.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\ModuleObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\ParkingLot.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\QuiescentStatesBiaseRef.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\TupleObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\UniqueID.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\TypeObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\UStrObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\ObjectStack.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\HashTable.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafEval.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\BytesObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\ByteArrayObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Codecs.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\MethodObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafHash.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\DescrObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Abstract.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\SysModule.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\SetObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\IterObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\LongObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafRun.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafParserEngine.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\FileTokenizer.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafToken.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafTokenState.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafParser.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafParserEngineErrors.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\ActionHelpers.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafArray.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\StringParser.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Helpers.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafLexer.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafCppType.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\FileObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\GenericAliasObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Call.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\FloatObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafStrToULong.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafStrToDouble.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\dtoa\DoubleToASCII.cpp">
+      <Filter>Objects\dtoa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafAST.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\ASDL.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\SymTable.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafCompile.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Future.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\ASTOpt.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\ModSupport.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\WeakRefObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\InstructionSequence.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafCapsule.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\SliceObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\CodeObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\ComplexObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\FlowGraph.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafAssemble.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\BltinModule.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\BoolObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\FrameObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Frame.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\FuncObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Instrumentation.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\ClassObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\GetArgs.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\UStrCppType.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\FormatterUStr.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\StructSeq.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\CellObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\RangeObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Errors.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Traceback.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Exceptions.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\UnionObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafReadline.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\WinConsoleIO.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\InvalidParameterHandler.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Codegen.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Buffer.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\PathConfig.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Frozen.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Marshal.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\NamespaceObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\ImportDL.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\Modules\TimeModule.cpp">
+      <Filter>Modules</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\Modules\SignalModule.cpp">
+      <Filter>Modules</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\Modules\MathModule.cpp">
+      <Filter>Modules</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\Modules\GuiModule.cpp">
+      <Filter>Modules</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\GetPath.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\Modules\_io\TextIO.cpp">
+      <Filter>Modules\_io</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\Modules\_io\_IOModule.cpp">
+      <Filter>Modules\_io</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\StructMember.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\Modules\_io\IOBase.cpp">
+      <Filter>Modules\_io</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\Modules\_io\FileIO.cpp">
+      <Filter>Modules\_io</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\Modules\_abc.cpp">
+      <Filter>Modules</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\Modules\_io\BufferedIO.cpp">
+      <Filter>Modules\_io</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\PreConfig.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\ParserEngineAPI.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\UTF8Tokenizer.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\StringTokenizer.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\GenObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Intrinsics.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\Modules\_RandomModule.cpp">
+      <Filter>Modules</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\BootstrapHash.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Suggestions.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\EnumObject.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\IndexPool.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\Specialize.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\GetPlatform.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\Modules\PosixModule.cpp">
+      <Filter>Modules</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\KafMath.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\MySnprintf.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\BytesMethods.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\KafCore\Objects\DynLoadWin.cpp">
+      <Filter>Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\Windows\dl_nt.cpp">
+      <Filter>Windows</Filter>
+    </ClCompile>
+    <ClCompile Include="..\source\Modules\_CodecsModule.cpp">
+      <Filter>Modules</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\source\KafCore\Include\Main\Atomics\KafAtomic.h">
+      <Filter>Include\Main\Atomics</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\Atomics\KafAtomicGCC.h">
+      <Filter>Include\Main\Atomics</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\Atomics\KafAtomicMSC.h">
+      <Filter>Include\Main\Atomics</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_BiaseRefCount.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_CondVar.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_CriticalSection.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Dict.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Runtime.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_RuntimeInit.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Eval.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_EvalState.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_FileUtils.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_FreeList.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_GC.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_GetOption.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_GIL.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_GlobalObjects.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_GlobalString.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Import.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_InitConfig.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Interpreter.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_LifeCycle.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_LList.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Lock.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Memory.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Mimalloc.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_ModSupport.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_ModuleObject.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Object.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_ObjectAlloc.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_ObjectStack.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_ParkingLot.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Parser.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_QSBR.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Semaphore.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_State.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Thread.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_ThreadState.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Time.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_UniqueID.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_UStrObject.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\ASCIILib.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\Undef.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\UCS4Lib.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\UCS2Lib.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\UCS1Lib.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafConfig.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafEval.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafLifeCycle.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafMacro.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafMemory.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafMimalloc.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafPort.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafState.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafThread.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafTime.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafTypeDefs.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafVersion.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\BltinModule.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\CondVar.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\DescrObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\DictObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\FileUtils.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\Import.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\InitConfig.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\ListObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\Lock.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\MethodObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\ModuleObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\ObjImpl.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\OSDefs.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\PThreadStubs.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\RefCount.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\ThreadNT.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\ThreadPThread.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\ThreadPThreadStubs.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\TupleObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\UStrObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\mimalloc\mimalloc.h">
+      <Filter>Include\Main\Mimalloc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\mimalloc\mimalloc\atomic.h">
+      <Filter>Include\Main\Mimalloc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\mimalloc\mimalloc\internal.h">
+      <Filter>Include\Main\Mimalloc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\mimalloc\mimalloc\prim.h">
+      <Filter>Include\Main\Mimalloc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\mimalloc\mimalloc\track.h">
+      <Filter>Include\Main\Mimalloc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\mimalloc\mimalloc\types.h">
+      <Filter>Include\Main\Mimalloc</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\CriticalSection.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_DictState.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_TypeObject.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_ObjectDeferred.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\ModSupport.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\Equal.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Long.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_FreeListState.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\LongIntRepr.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_BytesObject.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_HashTable.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\BytesObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\Codecs.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\ByteArrayObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\Codecs.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Hash.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafHash.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_List.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\Abstract.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Tuple.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\SysModule.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\SetObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\IterObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Abstract.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\LongObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_BitUtils.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafRun.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Run.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_AST.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_ASDL.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafParserEngine.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafTokenState.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\Tokenizer.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafLexer.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\Code.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Token.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\ErrorCode.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Array.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringParser.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\Helpers.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafCppType.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafBuffer.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafErrors.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\GenericAliasObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Call.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\FloatObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafStrToDouble.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_DoubleToASCII.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_SymTable.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\FastSearch.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Compile.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_InstructionSequence.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafCompile.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Format.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\BoolObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\Find.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\Count.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\Replace.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_SetObject.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Math.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafMath.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\WeakRefObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_WeakRef.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafCapsule.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\OpcodeIDs.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_OpcodeUtils.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Intrinsics.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\Opcode.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\SliceObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\ComplexObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Code.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Backoff.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_FlowGraph.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_OpcodeMetaData.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_StackRef.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Frame.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Function.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Optimizer.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_GenObject.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\FuncObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\FrameObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafFrame.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\KafEvalMacros.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\ClassObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Instruments.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\FileObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_SysModule.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\UStrTypeDB.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\Repr.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Objects\clinic\FloatObject.cpp.h">
+      <Filter>Objects\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_FloatObject.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Objects\clinic\BltinModule.cpp.h">
+      <Filter>Objects\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StructSeq.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_StructSeq.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\CellObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Cell.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Codecs.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Objects\clinic\TypeObject.cpp.h">
+      <Filter>Objects\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\RangeObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Range.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Errors.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\Traceback.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Traceback.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_UnionObject.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Exceptions.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Objects\clinic\ListObject.cpp.h">
+      <Filter>Objects\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Signal.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Objects\clinic\DictObject.cpp.h">
+      <Filter>Objects\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Objects\clinic\SetObject.cpp.h">
+      <Filter>Objects\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\Buffer.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_PathConfig.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\Marshal.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Namespace.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_ImportDL.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\FrozenModules\Importlib._bootstrap.h">
+      <Filter>Include\Main\FrozenModules</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\TypeSlots.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Objects\clinic\MathModule.cpp.h">
+      <Filter>Objects\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\Modules\_io\_IOModule.h">
+      <Filter>Modules\_io</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\Modules\_io\clinic\_IOModule.cpp.h">
+      <Filter>Modules\_io\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\Windows\errmap.h">
+      <Filter>Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_UStrObjectStaticStrInit.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_SliceObject.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Objects\clinic\SysModule.cpp.h">
+      <Filter>Objects\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Objects\clinic\Traceback.cpp.h">
+      <Filter>Objects\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\OSModule.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\Modules\clinic\_abc.cpp.h">
+      <Filter>Modules\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\Modules\_io\clinic\WinConsoleIO.cpp.h">
+      <Filter>Modules\_io\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\Modules\_io\clinic\BufferedIO.cpp.h">
+      <Filter>Modules\_io\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\Modules\_io\clinic\FileIO.cpp.h">
+      <Filter>Modules\_io\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\Modules\_io\clinic\IOBase.cpp.h">
+      <Filter>Modules\_io\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\Modules\_io\clinic\TextIO.cpp.h">
+      <Filter>Modules\_io\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\ConfigCommon.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Objects\clinic\UStrObject.cpp.h">
+      <Filter>Objects\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_ASTState.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\GenObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\FrozenModules\GetPath.h">
+      <Filter>Include\Main\FrozenModules</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\Split.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\Partition.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\Audit.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_Audit.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_ObjectState.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\Modules\clinic\_RandomModule.cpp.h">
+      <Filter>Objects\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\EnumObject.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\LocaleUtil.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Objects\clinic\LongObject.cpp.h">
+      <Filter>Objects\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_IndexPool.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\FrozenModules\Importlib._bootstrap_external.h">
+      <Filter>Include\Main\FrozenModules</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Objects\clinic\Import.cpp.h">
+      <Filter>Objects\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Objects\clinic\ModuleObject.cpp.h">
+      <Filter>Objects\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\Modules\clinic\PosixModule.cpp.h">
+      <Filter>Modules\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_FileUtilsWindows.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_DescrObject.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Objects\clinic\DescrObject.cpp.h">
+      <Filter>Objects\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\CppType.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\StringDefs.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Core\KafCore_BytesMethods.h">
+      <Filter>Include\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\Exports.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Objects\clinic\TupleObject.cpp.h">
+      <Filter>Objects\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\Modules\clinic\_CodecsModule.cpp.h">
+      <Filter>Modules\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Objects\clinic\BytesObject.cpp.h">
+      <Filter>Objects\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Objects\clinic\ByteArrayObject.cpp.h">
+      <Filter>Objects\clinic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\Transmogrify.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\MemoryHelpers.h">
+      <Filter>Include\Main</Filter>
+    </ClInclude>
+    <ClInclude Include="..\source\KafCore\Include\Main\StringLib\FindMaxChar.h">
+      <Filter>Include\Main\StringLib</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Include">
+      <UniqueIdentifier>{f17ad6e2-c1ad-405f-83db-631b4d0fb939}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Objects">
+      <UniqueIdentifier>{8bc9c848-784e-444d-a369-cfbb79ee103c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Include\Main">
+      <UniqueIdentifier>{0c33bf0c-a7b6-4ad5-b8d0-b770632a0a36}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Include\Core">
+      <UniqueIdentifier>{4a5dcb7c-b03e-4e6d-a3e2-fb4911762bd8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Include\Main\Atomics">
+      <UniqueIdentifier>{0337589f-496a-499c-b843-e30e3e57cd4b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Include\Main\StringLib">
+      <UniqueIdentifier>{32cbfdf6-f3e7-4882-ad55-78efd06520e2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Include\Main\Mimalloc">
+      <UniqueIdentifier>{6cb471e0-2bf6-4fac-bd13-7d576554ecc3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Objects\dtoa">
+      <UniqueIdentifier>{27744aa5-428b-4a07-a363-0429b512d46c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Objects\clinic">
+      <UniqueIdentifier>{cc031cc4-6eb8-4646-aee7-345e533a37d6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Include\Main\FrozenModules">
+      <UniqueIdentifier>{7ede3554-5da9-4008-b770-938a0c3443dc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Modules">
+      <UniqueIdentifier>{440aef4b-677e-44a2-a713-3eb813efa223}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Modules\_io">
+      <UniqueIdentifier>{d2b91df0-c9f2-4999-bdbf-864f7f02fc7d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Modules\_io\clinic">
+      <UniqueIdentifier>{4b2ba0db-4351-4b78-ba78-961557be8fd8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Windows">
+      <UniqueIdentifier>{ad259c6f-d04c-4407-92f3-d8a92a2067d0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Modules\clinic">
+      <UniqueIdentifier>{04ed949e-85a7-49fc-847b-7c16c928f1b6}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,54 @@
+name: Kaf Unix Build
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  linux-build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        BUILD-CONFIGURATION: [debug, release]
+
+    # Sets the directory for all steps in this job
+    defaults:
+      run:
+        working-directory: ./linuxBuild
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: configure
+        run: ./configure
+      - name: make
+        run: make ${{matrix.BUILD-CONFIGURATION}}
+    # - name: make check
+    #   run: make check
+    # - name: make distcheck
+    #   run: make distcheck
+
+  macos-build:
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        BUILD-CONFIGURATION: [debug, release]
+
+    # Sets the directory for all steps in this job
+    defaults:
+      run:
+        working-directory: ./linuxBuild
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          # lfs: true
+
+      - name: configure
+        run: ./configure
+      - name: make
+        run: make ${{matrix.BUILD-CONFIGURATION}}

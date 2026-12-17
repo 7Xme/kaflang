@@ -1,0 +1,316 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\source\KafCore\Objects\Abstract.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\ActionHelpers.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafArray.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafAssemble.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafAST.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafCapsule.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafCompile.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafCppType.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafEval.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafEvalGIL.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafHash.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafLexer.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafLifeCycle.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafMemory.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafMimalloc.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafParser.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafParserEngine.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafParserEngineErrors.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafReadline.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafRun.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafState.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafStrToDouble.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafStrToULong.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafThread.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafTime.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafToken.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\KafTokenState.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\ASDL.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\ASTOpt.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\BiaseRefCount.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\BltinModule.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\BoolObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\Buffer.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\ByteArrayObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\BytesMethods.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\BytesObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\Call.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\CellObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\ClassObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\Codecs.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\Codegen.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\CodeObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\ComplexObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\CriticalSection.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\DescrObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\DictObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\dtoa\DoubleToASCII.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\DynLoadWin.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\EnumObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\Errors.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\Exceptions.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\FileObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\FileTokenizer.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\FileUtils.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\FloatObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\FlowGraph.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\FormatterUStr.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\Frame.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\FrameObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\FuncObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\Future.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\GCFreeThreading.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\GenericAliasObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\GenObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\GetArgs.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\GetOption.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\GetPlatform.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\GetVersion.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\HashTable.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\Helpers.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\Import.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\ImportDL.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\IndexPool.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\InitConfig.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\InstructionSequence.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\Instrumentation.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\Intrinsics.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\InvalidParameterHandler.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\IterObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\ListObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\Lock.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\LongObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\Marshal.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\MethodObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\ModSupport.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\ModuleObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\MySnprintf.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\NamespaceObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\ObjectStack.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\ParkingLot.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\ParserEngineAPI.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\PathConfig.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\PreConfig.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\QuiescentStatesBiaseRef.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\RangeObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\SetObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\SliceObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\Specialize.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\StringParser.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\StringTokenizer.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\StructMember.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\StructSeq.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\Suggestions.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\SymTable.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\SysModule.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\Traceback.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\TupleObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\TypeObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\UnionObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\UniqueID.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\UStrCppType.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\UStrObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\UTF8Tokenizer.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\WeakRefObject.cpp" />
+    <ClCompile Include="..\source\KafCore\Objects\WinConsoleIO.cpp" />
+    <ClCompile Include="..\source\FreezeModule\FreezeModule.cpp" />
+    <ClCompile Include="..\source\FreezeModule\GetPathFreeze.cpp" />
+    <ClCompile Include="..\source\Modules\PosixModule.cpp" />
+    <ClCompile Include="..\source\Modules\SignalModule.cpp" />
+    <ClCompile Include="..\source\Modules\TimeModule.cpp" />
+    <ClCompile Include="..\source\Modules\_io\BufferedIO.cpp" />
+    <ClCompile Include="..\source\Modules\_io\FileIO.cpp" />
+    <ClCompile Include="..\source\Modules\_io\IOBase.cpp" />
+    <ClCompile Include="..\source\Modules\_io\TextIO.cpp" />
+    <ClCompile Include="..\source\Modules\_io\_IOModule.cpp" />
+    <ClCompile Include="..\source\Windows\ConfigMinimal.cpp" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{cae31879-3181-4178-8581-fef6a839652d}</ProjectGuid>
+    <RootNamespace>FreezeModule</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>$(SolutionDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ShortProjectName)\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <IntDir>$(Platform)\$(Configuration)\$(TargetName)\</IntDir>
+    <PreBuildEventUseInBuild>false</PreBuildEventUseInBuild>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <IntDir>$(Platform)\$(Configuration)\$(TargetName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>..\source\Kaf;..\source\KafCore\Include\Core;..\source\KafCore\Include\Main;..\source\KafCore\Include\Main\Atomics;..\source\KafCore\Include\Main\StringLib;..\source\KafCore\Include\Main\FrozenModules;..\source\KafCore\Include\Main\mimalloc;..\source\KafCore\Include\Main\mimalloc\mimalloc;..\source\Windows;..\source\Modules\_io;..\source\Modules\_io\clinic;..\source\Modules\clinic</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>pathcch.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>"$(LocalDebuggerCommand)" GetPath "$(ProjectDir)..\source\Modules\تحديد_المسارات.lkaf" GetPath.h &amp;&amp; move GetPath.h "$(ProjectDir)..\source\KafCore\Include\Main\FrozenModules"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>KAF_NO_ENABLE_SHARED;KAF_BUILD_CORE;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>..\source\Kaf;..\source\KafCore\Include\Core;..\source\KafCore\Include\Main;..\source\KafCore\Include\Main\Atomics;..\source\KafCore\Include\Main\StringLib;..\source\KafCore\Include\Main\FrozenModules;..\source\KafCore\Include\Main\mimalloc;..\source\KafCore\Include\Main\mimalloc\mimalloc;..\source\Windows;..\source\Modules\_io;..\source\Modules\_io\clinic;..\source\Modules\clinic</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>pathcch.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent />
+    <CustomBuildStep>
+      <Command>
+      </Command>
+    </CustomBuildStep>
+    <PostBuildEvent>
+      <Command>"$(LocalDebuggerCommand)" GetPath "$(ProjectDir)..\source\Modules\تحديد_المسارات.lkaf" GetPath.h &amp;&amp; move GetPath.h "$(ProjectDir)..\source\KafCore\Include\Main\FrozenModules"
+"$(LocalDebuggerCommand)" Importlib._bootstrap "$(ProjectDir)..\library\مكتبة_الاستيراد\برنامج_الاقلاع.lkaf" Importlib._bootstrap.h &amp;&amp; move Importlib._bootstrap.h "$(ProjectDir)..\source\KafCore\Include\Main\FrozenModules"
+"$(LocalDebuggerCommand)" Importlib._bootstrap_external "$(ProjectDir)..\library\مكتبة_الاستيراد\برنامج_الاقلاع_الخارجي.lkaf" Importlib._bootstrap_external.h &amp;&amp; move Importlib._bootstrap_external.h "$(ProjectDir)..\source\KafCore\Include\Main\FrozenModules"</Command>
+    </PostBuildEvent>
+    <PreBuildEvent>
+      <Command>if exist "$(TargetDir)FreezeModule" rmdir /s /q "$(TargetDir)FreezeModule"</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>KAF_NO_ENABLE_SHARED;KAF_BUILD_CORE;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>..\source\Kaf;..\source\KafCore\Include\Core;..\source\KafCore\Include\Main;..\source\KafCore\Include\Main\Atomics;..\source\KafCore\Include\Main\StringLib;..\source\KafCore\Include\Main\FrozenModules;..\source\KafCore\Include\Main\mimalloc;..\source\KafCore\Include\Main\mimalloc\mimalloc;..\source\Windows;..\source\Modules\_io;..\source\Modules\_io\clinic;..\source\Modules\clinic</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>pathcch.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent />
+    <CustomBuildStep>
+      <Command>
+      </Command>
+    </CustomBuildStep>
+    <PostBuildEvent>
+      <Command>"$(LocalDebuggerCommand)" GetPath "$(ProjectDir)..\source\Modules\تحديد_المسارات.lkaf" GetPath.h &amp;&amp; move GetPath.h "$(ProjectDir)..\source\KafCore\Include\Main\FrozenModules"
+"$(LocalDebuggerCommand)" Importlib._bootstrap "$(ProjectDir)..\library\مكتبة_الاستيراد\برنامج_الاقلاع.lkaf" Importlib._bootstrap.h &amp;&amp; move Importlib._bootstrap.h "$(ProjectDir)..\source\KafCore\Include\Main\FrozenModules"
+"$(LocalDebuggerCommand)" Importlib._bootstrap_external "$(ProjectDir)..\library\مكتبة_الاستيراد\برنامج_الاقلاع_الخارجي.lkaf" Importlib._bootstrap_external.h &amp;&amp; move Importlib._bootstrap_external.h "$(ProjectDir)..\source\KafCore\Include\Main\FrozenModules"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
